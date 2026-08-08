@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+*.md
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+api/.venv/
+reports/
+progress/
+report_payload.json

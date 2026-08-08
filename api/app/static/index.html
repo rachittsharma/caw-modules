@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkPulse — Enterprise URL Shortener & Click Analytics</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span>LinkPulse</span>
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <span class="badge">v2.0 Production</span>
+        <button class="btn btn-secondary" onclick="fetchLinks()">🔄 Refresh</button>
+      </div>
+    </header>
+
+    <!-- Hero Header -->
+    <section class="hero">
+      <h1>Shorten Links. Track Clicks. Scale Effortlessly.</h1>
+      <p>High-performance URL shortener with real-time click telemetry, custom alias support, and instant QR generation.</p>
+    </section>
+
+    <!-- Shortener Form Card -->
+    <section class="glass-card">
+      <div class="form-title">
+        <span>🚀 Create Short Link</span>
+      </div>
+      <form id="shortenForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="longUrl">Destination Long URL *</label>
+            <input type="url" id="longUrl" class="input-control" placeholder="https://example.com/very-long-article-or-page-url" required>
+          </div>
+          <div class="form-group">
+            <label for="customCode">Custom Alias (Optional)</label>
+            <input type="text" id="customCode" class="input-control" placeholder="my-custom-code">
+          </div>
+          <div class="form-group">
+            <label for="expiresAt">Expiration Date (Optional)</label>
+            <input type="datetime-local" id="expiresAt" class="input-control">
+          </div>
+          <button type="submit" class="btn btn-primary">Shorten URL ✨</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Operational Stats Grid -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🔗</div>
+        <div class="stat-info">
+          <div class="value" id="statTotalLinks">0</div>
+          <div class="label">Total Active Links</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <div class="value" id="statTotalClicks">0</div>
+          <div class="label">Total Tracked Clicks</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+          <div class="value">99.99%</div>
+          <div class="label">Redirect SLA Uptime</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links Library Section -->
+    <section class="glass-card">
+      <div class="section-header">
+        <h2>Link Library</h2>
+        <input type="text" id="searchInput" class="input-control search-input" placeholder="🔍 Search links..." oninput="filterLinks()">
+      </div>
+      <div class="link-table-wrapper">
+        <table class="link-table">
+          <thead>
+            <tr>
+              <th>Short Code</th>
+              <th>Short URL</th>
+              <th>Destination URL</th>
+              <th>Created Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="linksTableBody">
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading links...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div id="analyticsModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="modalTitle">Analytics Breakdown</h3>
+        <button class="close-btn" onclick="closeModal('analyticsModal')">&times;</button>
+      </div>
+      <div id="modalBody">
+        <p style="color: var(--text-muted);">Loading analytics metrics...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 400px; text-align: center;">
+      <div class="modal-header">
+        <h3>Link QR Code</h3>
+        <button class="close-btn" onclick="closeModal('qrModal')">&times;</button>
+      </div>
+      <div id="qrModalBody" style="padding: 1rem;">
+        <p>Loading QR Code...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
